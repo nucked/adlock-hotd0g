@@ -1,0 +1,10 @@
+.DS_Store
+
+# Local build output, signed IPAs, logs and signing material
+build/
+
+# Device screenshots / local device inspection data
+device-state/
+
+# Generated from assets/AppIcon.png.b64 by scripts/build-unsigned-ipa.sh
+Sources/Assets.xcassets/AppIcon.appiconset/AppIcon.png

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "about": "示例第三方规则包：给 com.example.foo 加一条开屏路径 + 一条通用目录名。可以直接在 AdLock「自定义 → 导入第三方规则 JSON…」里导入测试。",
+  "directoryGroups": [
+    {
+      "category": "第三方规则包",
+      "names": {
+        "foo_ad_cache": "Foo 开屏广告缓存"
+      }
+    }
+  ],
+  "configFiles": {
+    "names": {
+      "foo_splash_ad.json": "Foo 开屏广告配置 (JSON)"
+    }
+  },
+  "apps": {
+    "com.example.foo": {
+      "name": "Foo",
+      "paths": [
+        {
+          "relativePath": "Library/Caches/SplashAd",
+          "label": "Foo 开屏广告"
+        }
+      ]
+    }
+  }
+}

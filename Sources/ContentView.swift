@@ -34,6 +34,7 @@ final class AdLockViewModel: ObservableObject {
     @Published private(set) var opTotal = 0
     @Published private(set) var whitelistRules: [WhitelistRule] = []
     @Published private(set) var customRules: [CustomPathRule] = []
+    @Published private(set) var rulePacks: [RulePackInfo] = []
     @Published var alertMessage: String?
 
     var isBusy: Bool { isScanning || isOperating }
@@ -57,9 +58,20 @@ final class AdLockViewModel: ObservableObject {
     init() {
         whitelistRules = whitelistStore.snapshot()
         customRules = customStore.snapshot()
+        // Apply third-party rule packs (Documents/RulePacks) before logging the rule counts.
+        rulePacks = RulePackStore.shared.reload()
         refreshCarrier()
         logStore.log("AdLock 启动（\(Bundle.main.bundleIdentifier ?? "com.muzifafa.adlock")）")
         logStore.log("carrier 状态：\(carrierStatus)")
+        let rulePathCount = AdRules.perAppPaths.values.reduce(0) { $0 + $1.count }
+        logStore.log("规则已载入：目录名 \(AdRules.adDirectoryNames.count)，配置文件名 \(AdRules.adConfigFileNames.count)，专属 App \(AdRules.perAppPaths.count)（\(rulePathCount) 条路径）")
+        if !rulePacks.isEmpty {
+            let good = rulePacks.filter { $0.isOK }.count
+            logStore.log("第三方规则包：\(good) 个已生效，\(rulePacks.count - good) 个解析失败")
+            for pack in rulePacks {
+                logStore.log(pack.isOK ? "  ✓ \(pack.id)：\(pack.summary)" : "  ✗ \(pack.id)：\(pack.error ?? "解析失败")")
+            }
+        }
     }
 
     // MARK: Carrier
@@ -98,6 +110,9 @@ final class AdLockViewModel: ObservableObject {
             return
         }
         guard !isBusy else { return }
+        // Pick up rule packs added through the Files app since the last reload.
+        let reloadedPacks = RulePackStore.shared.reload()
+        if reloadedPacks != rulePacks { rulePacks = reloadedPacks }
         isScanning = true
         scanDone = 0
         scanTotal = 0
@@ -184,6 +199,8 @@ final class AdLockViewModel: ObservableObject {
                 guard let self else { return }
                 self.isOperating = false
                 self.refreshCarrier()
+                // 锁/恢复之后重新按「未锁定在上」排序，列表顺序与状态保持一致。
+                self.entries = AdLockEngine.sortedEntries(self.entries)
                 let ok = results.filter { $0.success }.count
                 let fail = results.count - ok
                 self.logStore.log("\(title)完成：成功 \(ok) 项，失败 \(fail) 项")
@@ -371,6 +388,72 @@ final class AdLockViewModel: ObservableObject {
             scan()
         }
     }
+
+    // MARK: Third-party rule packs (Documents/RulePacks/*.json)
+
+    /// Re-read Documents/RulePacks and rebuild the effective rules snapshot.
+    /// Called on launch, when the 自定义 tab appears, and before each scan.
+    func reloadRulePacks(logSummary: Bool = false) {
+        rulePacks = RulePackStore.shared.reload()
+        guard logSummary else { return }
+        let good = rulePacks.filter { $0.isOK }
+        logStore.log("第三方规则包：\(good.count) 个已生效，\(rulePacks.count - good.count) 个解析失败")
+        for pack in good {
+            logStore.log("  ✓ \(pack.id)：\(pack.summary)")
+        }
+        for pack in rulePacks where !pack.isOK {
+            logStore.log("  ✗ \(pack.id)：\(pack.error ?? "解析失败")")
+        }
+    }
+
+    /// Import one or more JSON files picked by the user. Each file is
+    /// validated before it is stored; invalid files are reported and skipped.
+    func importRulePacks(_ urls: [URL]) {
+        guard !isBusy else {
+            alertMessage = "正在扫描/操作中，请稍后再导入规则包。"
+            return
+        }
+        var failures: [String] = []
+        var imported = 0
+        for url in urls {
+            do {
+                try RulePackStore.shared.importPack(from: url)
+                imported += 1
+            } catch {
+                failures.append("\(url.lastPathComponent)：\(error.localizedDescription)")
+            }
+        }
+        reloadRulePacks()
+        logStore.log("导入第三方规则包：成功 \(imported)，失败 \(failures.count)")
+        for failure in failures {
+            logStore.log("  ✗ \(failure)")
+        }
+        if !failures.isEmpty {
+            alertMessage = "以下规则包未导入：\n" + failures.joined(separator: "\n")
+        }
+        if imported > 0 && hasScanned && carrierReady && !isBusy {
+            scan()
+        }
+    }
+
+    /// Delete a rule pack file, rebuild the rules snapshot, and (if there are
+    /// already scan results) rescan. Locked targets are not restored here.
+    func removeRulePack(_ pack: RulePackInfo) {
+        guard !isBusy else {
+            alertMessage = "正在扫描/操作中，请稍后再删除规则包。"
+            return
+        }
+        do {
+            try RulePackStore.shared.removePack(id: pack.id)
+            reloadRulePacks()
+            logStore.log("已删除第三方规则包：\(pack.id)")
+            if hasScanned && carrierReady && !isBusy {
+                scan()
+            }
+        } catch {
+            alertMessage = "删除规则包失败：\(error.localizedDescription)"
+        }
+    }
 }
 
 // MARK: - Root
@@ -407,6 +490,8 @@ struct ContentView: View {
 private struct LockTab: View {
     @EnvironmentObject private var vm: AdLockViewModel
     @State private var searchText = ""
+    /// Collapsed app sections (keyed by AdContainerEntry.id = container root path).
+    @State private var collapsedEntryIDs: Set<String> = []
     @State private var showEmptyContainers = false
     @State private var confirmLockAll = false
     @State private var confirmRestoreAll = false
@@ -604,28 +689,59 @@ private struct LockTab: View {
         }
     }
 
+    /// 搜索时自动展开（否则搜到的目录被折叠会看不到）。
+    private func isEntryCollapsed(_ entry: AdContainerEntry) -> Bool {
+        searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            && collapsedEntryIDs.contains(entry.id)
+    }
+
+    private func toggleCollapsed(_ entry: AdContainerEntry) {
+        if collapsedEntryIDs.contains(entry.id) {
+            collapsedEntryIDs.remove(entry.id)
+        } else {
+            collapsedEntryIDs.insert(entry.id)
+        }
+    }
+
     @ViewBuilder
     private func entrySection(_ entry: AdContainerEntry) -> some View {
+        let isCollapsed = isEntryCollapsed(entry)
         Section {
             HStack(spacing: 8) {
-                VStack(alignment: .leading, spacing: 2) {
-                    HStack(spacing: 5) {
-                        Text(entry.displayName)
-                            .font(.subheadline.weight(.semibold))
-                            .lineLimit(1)
-                        if entry.isWhitelisted {
-                            badge("白名单", color: .teal)
-                        }
-                        if entry.container.isUnknown {
-                            badge("未知容器", color: .orange)
-                        }
+                Button {
+                    withAnimation(.easeInOut(duration: 0.15)) {
+                        toggleCollapsed(entry)
                     }
-                    Text(entrySubtitle(entry))
-                        .font(.caption2)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
+                } label: {
+                    HStack(spacing: 6) {
+                        Image(systemName: "chevron.right")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(.secondary)
+                            .rotationEffect(.degrees(isCollapsed ? 0 : 90))
+                        VStack(alignment: .leading, spacing: 2) {
+                            HStack(spacing: 5) {
+                                Text(entry.displayName)
+                                    .font(.subheadline.weight(.semibold))
+                                    .lineLimit(1)
+                                if entry.isWhitelisted {
+                                    badge("白名单", color: .teal)
+                                }
+                                if entry.container.isUnknown {
+                                    badge("未知容器", color: .orange)
+                                }
+                            }
+                            Text(entrySubtitle(entry))
+                                .font(.caption2)
+                                .foregroundStyle(.secondary)
+                                .lineLimit(1)
+                        }
+                        Spacer(minLength: 0)
+                    }
+                    .contentShape(Rectangle())
                 }
-                Spacer(minLength: 4)
+                .buttonStyle(.plain)
+                .accessibilityLabel(isCollapsed ? "展开 \(entry.displayName)" : "折叠 \(entry.displayName)")
+
                 if entry.identifier != nil {
                     Menu {
                         if entry.isWhitelisted {
@@ -651,8 +767,10 @@ private struct LockTab: View {
                     .disabled(vm.isBusy)
                 }
             }
-            ForEach(entry.items) { target in
-                TargetRow(target: target)
+            if !isCollapsed {
+                ForEach(entry.items) { target in
+                    TargetRow(target: target)
+                }
             }
         }
     }
@@ -840,7 +958,7 @@ private struct WhitelistTab: View {
                     Text("添加白名单")
                 } footer: {
                     Text("白名单目标跳过一键全锁；加入时会尝试自动恢复已锁定的匹配项。"
-                         + "默认已内置 com.smzdm.client.ios（什么值得买，锁开屏目录已知会闪退），可自行删除。")
+                         + "白名单默认为空，需要时手动添加（例如锁后闪退的 App）。")
                 }
 
                 Section {
@@ -905,6 +1023,8 @@ private struct CustomPathTab: View {
     @State private var rawPath = ""
     @State private var note = ""
     @State private var errorText: String?
+    @State private var ruleImporterPresented = false
+    @State private var pendingRuleURLs: [URL] = []
 
     var body: some View {
         NavigationStack {
@@ -983,11 +1103,70 @@ private struct CustomPathTab: View {
                 } footer: {
                     Text("删除时若该目标处于锁定状态，会先自动恢复读写再删除规则，避免留下无主的锁。")
                 }
+
+                Section {
+                    Button {
+                        if vm.isBusy {
+                            vm.alertMessage = "正在扫描/操作中，请稍候再导入规则包。"
+                        } else {
+                            ruleImporterPresented = true
+                        }
+                    } label: {
+                        Label("导入第三方规则 JSON…", systemImage: "square.and.arrow.down")
+                    }
+                    if vm.rulePacks.isEmpty {
+                        Text("暂无第三方规则包")
+                            .foregroundStyle(.secondary)
+                    }
+                    ForEach(vm.rulePacks) { pack in
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(pack.id)
+                                .font(.subheadline.weight(.medium))
+                            if pack.isOK {
+                                Text(pack.summary)
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            } else {
+                                Label(pack.summary, systemImage: "exclamationmark.triangle.fill")
+                                    .font(.caption)
+                                    .foregroundStyle(.red)
+                            }
+                        }
+                        .swipeActions(edge: .trailing) {
+                            Button(role: .destructive) {
+                                vm.removeRulePack(pack)
+                            } label: {
+                                Label("删除", systemImage: "trash")
+                            }
+                        }
+                    }
+                } header: {
+                    Text("第三方规则包（\(vm.rulePacks.count)）")
+                } footer: {
+                    Text("JSON 用 schemaVersion 2 结构，只需写 directoryGroups / configFiles / apps 中想加的部分；scan / protection / heuristics 不能由第三方修改。文件保存在 Documents/RulePacks/，也可用「文件」App 放进该文件夹。删除规则包不会自动恢复已锁目录，有已锁条目时请先恢复再删。")
+                }
             }
             .listStyle(.insetGrouped)
             .navigationTitle("自定义路径")
             .navigationBarTitleDisplayMode(.inline)
+            .sheet(isPresented: $ruleImporterPresented, onDismiss: {
+                // Import after the picker sheet has fully dismissed, so a
+                // validation alert can present cleanly.
+                let urls = pendingRuleURLs
+                pendingRuleURLs = []
+                if !urls.isEmpty {
+                    vm.importRulePacks(urls)
+                }
+            }) {
+                RulePackDocumentPicker { urls in
+                    pendingRuleURLs = urls
+                    ruleImporterPresented = false
+                }
+            }
             .onAppear {
+                if !vm.isBusy {
+                    vm.reloadRulePacks()
+                }
                 if rawPath.isEmpty,
                    let clip = UIPasteboard.general.string?
                     .trimmingCharacters(in: .whitespacesAndNewlines),
@@ -1007,6 +1186,46 @@ private struct CustomPathTab: View {
                 rawPath = ""
                 note = ""
             }
+        }
+    }
+}
+
+// MARK: - Third-party rule pack file picker
+
+/// UIKit document picker with `asCopy: true`.
+///
+/// Why not SwiftUI `.fileImporter`?
+/// - On a self-signed/sideloaded install `.fileImporter` uses in-place
+///   opening, and tapping a file in the Files picker can be a no-op (the
+///   URL is never delivered). `asCopy: true` copies the chosen JSON into the
+///   app's tmp directory first and works in that environment.
+/// - `.fileImporter` can leave its `isPresented` binding true when the user
+///   swipes the sheet down instead of tapping Cancel; the button then looks
+///   dead on later taps. A normal `.sheet` binding is reset on dismissal.
+private struct RulePackDocumentPicker: UIViewControllerRepresentable {
+    let onPick: ([URL]) -> Void
+
+    func makeCoordinator() -> Coordinator { Coordinator(onPick: onPick) }
+
+    func makeUIViewController(context: Context) -> UIDocumentPickerViewController {
+        let picker = UIDocumentPickerViewController(forOpeningContentTypes: [.json], asCopy: true)
+        picker.allowsMultipleSelection = true
+        picker.delegate = context.coordinator
+        return picker
+    }
+
+    func updateUIViewController(_ uiViewController: UIDocumentPickerViewController, context: Context) {}
+
+    final class Coordinator: NSObject, UIDocumentPickerDelegate {
+        let onPick: ([URL]) -> Void
+
+        init(onPick: @escaping ([URL]) -> Void) {
+            self.onPick = onPick
+        }
+
+        func documentPicker(_ controller: UIDocumentPickerViewController,
+                            didPickDocumentsAt urls: [URL]) {
+            onPick(urls)
         }
     }
 }

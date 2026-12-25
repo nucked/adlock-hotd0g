@@ -28,33 +28,17 @@ final class WhitelistStore: @unchecked Sendable {
     static let shared = WhitelistStore()
 
     private static let rulesKey = "com.muzifafa.adlock.whitelistRules.v1"
-    private static let seededKey = "com.muzifafa.adlock.whitelistSeeded.v1"
-    /// Known to crash on launch when its splash cache is locked.
-    static let defaultSeedIdentifier = "com.smzdm.client.ios"
 
     private let lock = NSLock()
     private var cached: [WhitelistRule]
 
+    /// Whitelist starts empty on a fresh install. Rules are only added by the
+    /// user (「白名单」tab or the 「…」 menu on a container in 「锁死」).
     private init() {
         var loaded: [WhitelistRule] = []
         if let data = UserDefaults.standard.data(forKey: Self.rulesKey),
            let decoded = try? JSONDecoder().decode([WhitelistRule].self, from: data) {
             loaded = decoded
-        }
-        if !UserDefaults.standard.bool(forKey: Self.seededKey) {
-            UserDefaults.standard.set(true, forKey: Self.seededKey)
-            let already = loaded.contains {
-                $0.kind == .identifier
-                    && $0.target.caseInsensitiveCompare(Self.defaultSeedIdentifier) == .orderedSame
-            }
-            if !already {
-                loaded.append(WhitelistRule(
-                    kind: .identifier,
-                    target: Self.defaultSeedIdentifier,
-                    note: "已知锁死开屏目录会触发启动闪退（默认白名单）",
-                    addedAt: Date()))
-                Self.persist(loaded)
-            }
         }
         cached = loaded
     }

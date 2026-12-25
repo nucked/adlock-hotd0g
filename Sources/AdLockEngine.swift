@@ -249,8 +249,26 @@ enum AdLockEngine {
         return sortedEntries(entries)
     }
 
-    private static func sortedEntries(_ entries: [AdContainerEntry]) -> [AdContainerEntry] {
-        entries.sorted { a, b in
+    /// List order used after a scan (and again after lock/restore batches):
+    ///  1. whitelisted entries (whole container or all its targets) go last;
+    ///  2. 未锁定的排前面 — containers with pending (non-whitelisted, still
+    ///     needing lock/hardening) targets first, more pending first;
+    ///  3. then the old tie-breakers (non-empty → non-whitelisted → more items
+    ///     → app containers → name).
+    static func sortedEntries(_ entries: [AdContainerEntry]) -> [AdContainerEntry] {
+        func isWhitelistedEntry(_ entry: AdContainerEntry) -> Bool {
+            entry.isWhitelisted || (!entry.items.isEmpty && entry.items.allSatisfy { $0.isWhitelisted })
+        }
+        func pendingCount(_ entry: AdContainerEntry) -> Int {
+            entry.items.filter { $0.needsLockAction && !$0.isWhitelisted }.count
+        }
+        return entries.sorted { a, b in
+            let aWhite = isWhitelistedEntry(a), bWhite = isWhitelistedEntry(b)
+            if aWhite != bWhite { return !aWhite }
+
+            let aPending = pendingCount(a), bPending = pendingCount(b)
+            if (aPending > 0) != (bPending > 0) { return aPending > 0 }
+            if aPending != bPending { return aPending > bPending }
             if a.items.isEmpty != b.items.isEmpty { return !a.items.isEmpty }
             if a.isWhitelisted != b.isWhitelisted { return !a.isWhitelisted }
             if a.items.count != b.items.count { return a.items.count > b.items.count }
@@ -318,8 +336,10 @@ enum AdLockEngine {
         }
 
         items.sort {
-            if $0.isCustom != $1.isCustom { return $0.isCustom }
+            // 白名单目标永远排最后；其余未锁定（需要锁定/加固）的排前面。
+            if $0.isWhitelisted != $1.isWhitelisted { return !$0.isWhitelisted }
             if $0.needsLockAction != $1.needsLockAction { return $0.needsLockAction }
+            if $0.isCustom != $1.isCustom { return $0.isCustom }
             if $0.sizeBytes != $1.sizeBytes { return $0.sizeBytes > $1.sizeBytes }
             return $0.relativePath < $1.relativePath
         }

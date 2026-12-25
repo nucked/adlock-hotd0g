@@ -22,6 +22,9 @@ EXPECTED_APP_GROUP="group.com.muzifafa.adlock"
 MIN_SDK_MAJOR=27
 MIN_SDK_MINOR=1
 
+# --- Validate the bundled rule data before building -------------------------
+python3 "$APP_ROOT/scripts/check-rules.py"
+
 # --- Select Xcode -----------------------------------------------------------
 # On the GitHub `xcode-27` runner image the default Xcode is 27.1
 # (iOS 27.1 SDK), which meets the >= 27.1 SDK-stamp requirement; 27.0 is

@@ -1,0 +1,681 @@
+{
+  "schemaVersion": 2,
+  "about": "AdLock 内置开屏广告扫描规则。字段说明与添加示例见 docs/RULES.md；改完运行 python3 scripts/check-rules.py。",
+  "scan": {
+    "shallowRoots": [
+      "Documents",
+      "Library/Caches",
+      "Library/Application Support",
+      "tmp"
+    ],
+    "shallowMaxDepth": 3,
+    "appGroupRootMaxDepth": 2
+  },
+  "protection": {
+    "protectedIdentifiers": [
+      "com.apple.mobilephone",
+      "com.apple.posterboard",
+      "com.apple.preferences",
+      "com.apple.springboard",
+      "com.jbdotparty.erosion"
+    ],
+    "ignoredAppGroupPrefixes": [
+      "group.com.apple.",
+      "systemgroup.",
+      "group.com.jbdotparty.",
+      "group.com.muzifafa.adlock",
+      "group.com.nssurge.",
+      "group.com.liguangming.",
+      "group.com.luo.",
+      "group.com.loon",
+      "group.ws.stash."
+    ],
+    "neverTouchNames": [
+      "avatars",
+      "bundle",
+      "cloudkit",
+      "com.apple.nsurlsessiond",
+      "cookies",
+      "database",
+      "databases",
+      "download",
+      "downloads",
+      "flutter_assets",
+      "fscacheddata",
+      "httpstorages",
+      "metadata",
+      "payload",
+      "preferences",
+      "preload",
+      "saved application state",
+      "shadercache",
+      "shaders",
+      "snapshots",
+      "splashboard",
+      "system",
+      "systemdata",
+      "upload",
+      "uploads",
+      "webkit"
+    ],
+    "forbiddenTargetNames": [
+      "application support",
+      "bundle",
+      "caches",
+      "cloudkit",
+      "com.apple.nsurlsessiond",
+      "cookies",
+      "database",
+      "databases",
+      "documents",
+      "download",
+      "downloads",
+      "flutter_assets",
+      "fscacheddata",
+      "httpstorages",
+      "library",
+      "preferences",
+      "saved application state",
+      "snapshots",
+      "splashboard",
+      "system",
+      "systemdata",
+      "tmp",
+      "upload",
+      "uploads",
+      "webkit"
+    ],
+    "forbiddenRelativeRoots": [
+      "",
+      ".",
+      "documents",
+      "library",
+      "library/application support",
+      "library/caches",
+      "library/cookies",
+      "library/httpstorages",
+      "library/preferences",
+      "library/saved application state",
+      "library/splashboard",
+      "library/webkit",
+      "systemdata",
+      "tmp"
+    ]
+  },
+  "heuristics": {
+    "directoryNameModifiers": [
+      "sdk",
+      "splash",
+      "launch",
+      "cache",
+      "banner",
+      "interstitial",
+      "mob"
+    ],
+    "adTokens": [
+      "ad",
+      "ads"
+    ],
+    "splashTokens": [
+      "splash",
+      "launch"
+    ]
+  },
+  "directoryGroups": [
+    {
+      "category": "快手 / Kwai",
+      "names": {
+        "ksadsdk": "快手广告 SDK (KSAdSDK)",
+        "ksadcache": "快手广告缓存",
+        "ksad_cache": "快手广告缓存",
+        "com.kwad.sdk": "快手联盟 (Kwad)",
+        "kwadsdk": "快手联盟 SDK"
+      }
+    },
+    {
+      "category": "穿山甲 / Pangle / 字节",
+      "names": {
+        "buadsdk": "穿山甲广告 (BUAdSDK)",
+        "csjadsdk": "穿山甲广告 SDK",
+        "csjadcache": "穿山甲广告缓存",
+        "pangle_sdk": "穿山甲 Pangle SDK",
+        "panglesdk": "穿山甲 Pangle SDK",
+        "bytedancead": "字节广告缓存",
+        "ttadsdk": "字节穿山甲 (TTAdSDK)",
+        "pangolinad": "穿山甲广告 (Pangolin)",
+        "gromoread": "GroMore 聚合广告",
+        "ttadsplashsimplecache": "穿山甲开屏广告缓存 (TTAdSplashSimpleCache)"
+      }
+    },
+    {
+      "category": "腾讯优量汇 / TAD",
+      "names": {
+        "gdtmobsdk": "腾讯优量汇 (GDTMobSDK)",
+        "gdt_splash": "优量汇开屏缓存",
+        "gdtsplash": "优量汇开屏缓存",
+        "gdtadcache": "优量汇广告缓存",
+        "gdtnetcache": "优量汇网络缓存",
+        "tadcache": "腾讯广告缓存 (TADCache)",
+        "tencentad": "腾讯广告缓存",
+        "qq_ad_cache": "腾讯广告缓存",
+        "ylhadsdk": "优量汇广告 SDK"
+      }
+    },
+    {
+      "category": "百度百青藤",
+      "names": {
+        "baidumobad": "百度百青藤广告 (BaiduMobAd)",
+        "bd_ad_cache": "百度广告缓存",
+        "baidusplashad": "百度开屏广告",
+        "bdsplashad": "百度开屏广告缓存 (BDSplashAd)"
+      }
+    },
+    {
+      "category": "其他国内 SDK",
+      "names": {
+        "beizisdk": "倍孜开屏广告 (BeiZi)",
+        "beiziad": "倍孜广告缓存 (BeiZi)",
+        "octopusad": "章鱼广告 (OctopusAd)",
+        "jadyun": "京东直投广告 (JADYun)",
+        "jdadsdk": "京东广告 SDK",
+        "startadimage": "开屏广告图片缓存 (startADImage)",
+        "sigmob": "Sigmob 广告 SDK",
+        "windadsdk": "Sigmob / WindAd",
+        "windad": "WindAd 广告缓存",
+        "anythinksdk": "TopOn 聚合广告 (AnyThink)",
+        "toponsdk": "TopOn 聚合广告 SDK",
+        "tradplus": "TradPlus 聚合广告",
+        "mintegral": "Mintegral 广告 SDK",
+        "mtgadcache": "Mintegral 广告缓存",
+        "tanxad": "阿里妈妈 Tanx 广告",
+        "tanxsdk": "阿里妈妈 Tanx SDK",
+        "sakuraad": "樱花广告 SDK",
+        "ubixad": "优比客思广告 (UbixAd)",
+        "qumengad": "趣盟广告 (QuMeng)"
+      }
+    },
+    {
+      "category": "海外 SDK",
+      "names": {
+        "googlemobileads": "Google Mobile Ads",
+        "gadcache": "Google AdMob 缓存",
+        "unityads": "Unity Ads 缓存",
+        "unityadscache": "Unity Ads 缓存",
+        "vunglecache": "Vungle 广告缓存",
+        "vungle_cache": "Vungle 广告缓存",
+        "applovin": "AppLovin 广告缓存",
+        "chartboost": "Chartboost 广告缓存",
+        "inmobicache": "InMobi 广告缓存",
+        "ironsource": "ironSource 广告缓存"
+      }
+    },
+    {
+      "category": "通用开屏/启动广告目录名",
+      "names": {
+        "splashad": "开屏广告缓存",
+        "splashads": "开屏广告缓存",
+        "splashadcache": "开屏广告缓存",
+        "splash_ad": "开屏广告缓存",
+        "splash_ads": "开屏广告缓存",
+        "splashscreenad": "开屏广告缓存",
+        "launchad": "启动开屏广告",
+        "launchads": "启动开屏广告",
+        "launchadcache": "启动广告缓存",
+        "launch_ad": "启动广告缓存",
+        "xhlaunchadcache": "XHLaunchAd 开屏广告",
+        "xhlaunchad": "XHLaunchAd 开屏广告",
+        "jwlaunchad": "JWLaunchAd 开屏广告",
+        "openscreenad": "开屏广告目录",
+        "open_screen_ad": "开屏广告目录",
+        "adsplash": "开屏广告目录",
+        "adcache": "应用内广告缓存",
+        "adscache": "应用内广告缓存",
+        "ad_cache": "应用内广告缓存",
+        "ads_cache": "应用内广告缓存",
+        "advertisingcache": "广告缓存目录",
+        "startupad": "启动广告缓存",
+        "startupads": "启动广告缓存",
+        "bootad": "开机广告缓存"
+      }
+    },
+    {
+      "category": "应用自有广告缓存目录名",
+      "names": {
+        "wb_ad_cache": "微博开屏广告缓存",
+        "wbadcache": "微博广告缓存",
+        "zhadcache": "知乎广告缓存",
+        "xyadcache": "小红书广告缓存",
+        "qmadcache": "QQ音乐广告缓存",
+        "xmlyadcache": "喜马拉雅广告缓存",
+        "com.pinterest.pindiskcache.cnlaunchsplashfilediskcache": "菜鸟开屏广告缓存 (CNLaunchSplash)"
+      }
+    }
+  ],
+  "configFiles": {
+    "patternExtensions": [
+      "json",
+      "plist"
+    ],
+    "names": {
+      "ad_splash.json": "开屏广告配置 (JSON)",
+      "ad_splash.plist": "开屏广告配置 (Plist)",
+      "launch_ad.json": "启动广告配置 (JSON)",
+      "launch_ad.plist": "启动广告配置 (Plist)",
+      "launchad.json": "启动广告配置 (JSON)",
+      "open_screen_ad.json": "开屏广告配置 (JSON)",
+      "splash_ad.json": "开屏广告配置 (JSON)",
+      "splash_ad.plist": "开屏广告配置 (Plist)",
+      "splash_ads.json": "开屏广告配置 (JSON)",
+      "splash_cache.json": "开屏广告索引 (JSON)",
+      "splashad.json": "开屏广告配置 (JSON)",
+      "splashad.plist": "开屏广告配置 (Plist)",
+      "wb_ad_cache.plist": "微博广告配置 (Plist)",
+      "wb_splash_ad.json": "微博开屏配置 (JSON)",
+      "xhlaunchad.plist": "XHLaunchAd 配置 (Plist)"
+    }
+  },
+  "apps": {
+    "cn.10086.app": {
+      "name": "中国移动",
+      "paths": [
+        {
+          "relativePath": "Library/DownloadCenter",
+          "label": "中国移动开屏与推广素材 (DownloadCenter)"
+        }
+      ]
+    },
+    "com.360buy.jdmobile": {
+      "name": "京东",
+      "paths": [
+        {
+          "relativePath": "Library/Caches/startADImage",
+          "label": "京东开屏广告图片 (startADImage)"
+        },
+        {
+          "relativePath": "Library/Caches/JADYun",
+          "label": "京东直投广告 SDK"
+        },
+        {
+          "relativePath": "Library/Caches/JDAdSDK",
+          "label": "京东广告 SDK"
+        }
+      ]
+    },
+    "com.autonavi.amap": {
+      "name": "高德地图",
+      "paths": [
+        {
+          "relativePath": "Library/Caches/AmapSplashAd",
+          "label": "高德开屏广告"
+        },
+        {
+          "relativePath": "Library/Caches/SplashAd",
+          "label": "高德广告缓存"
+        }
+      ]
+    },
+    "com.baidu.BaiduMobile": {
+      "name": "百度",
+      "paths": [
+        {
+          "relativePath": "Library/Caches/BaiduMobAd",
+          "label": "百度百青藤广告"
+        },
+        {
+          "relativePath": "Library/Caches/BDAdCache",
+          "label": "百度开屏广告缓存"
+        }
+      ]
+    },
+    "com.baidu.netdisk": {
+      "name": "百度网盘",
+      "paths": [
+        {
+          "relativePath": "Library/Caches/BaiduMobAd",
+          "label": "网盘百青藤广告"
+        },
+        {
+          "relativePath": "Library/Caches/BDSplashAd",
+          "label": "网盘开屏广告"
+        }
+      ]
+    },
+    "com.baidu.tieba": {
+      "name": "百度贴吧",
+      "paths": [
+        {
+          "relativePath": "Library/Caches/BaiduMobAd",
+          "label": "贴吧百青藤广告"
+        },
+        {
+          "relativePath": "Library/Caches/TBAdCache",
+          "label": "贴吧广告缓存"
+        }
+      ]
+    },
+    "com.bilibili.app.in": {
+      "name": "哔哩哔哩国际版",
+      "paths": [
+        {
+          "relativePath": "Library/Caches/SplashAd",
+          "label": "B站国际版开屏广告"
+        }
+      ]
+    },
+    "com.cainiao.cnwireless": {
+      "name": "菜鸟",
+      "paths": [
+        {
+          "relativePath": "Library/Caches/com.pinterest.PINDiskCache.CNLaunchSplashFileDiskCache",
+          "label": "菜鸟开屏广告缓存 (CNLaunchSplash)"
+        }
+      ]
+    },
+    "com.dianping.dpscope": {
+      "name": "大众点评",
+      "paths": [
+        {
+          "relativePath": "Documents/splashes_new",
+          "label": "大众点评开屏广告 (splashes_new)"
+        },
+        {
+          "relativePath": "Library/Caches/DPSplashAd",
+          "label": "大众点评开屏广告"
+        },
+        {
+          "relativePath": "Library/Caches/SplashAd",
+          "label": "大众点评广告缓存"
+        }
+      ]
+    },
+    "com.douban.frodo": {
+      "name": "豆瓣",
+      "paths": [
+        {
+          "relativePath": "Library/Caches/DoubanAdCache",
+          "label": "豆瓣开屏广告"
+        }
+      ]
+    },
+    "com.dragon.read": {
+      "name": "番茄小说",
+      "paths": [
+        {
+          "relativePath": "Documents/TTAdSplashSimpleCache",
+          "label": "番茄小说开屏广告缓存 (TTAdSplashSimpleCache)"
+        }
+      ]
+    },
+    "com.gemd.iting": {
+      "name": "喜马拉雅",
+      "paths": [
+        {
+          "relativePath": "Library/Caches/XMLYAdCache",
+          "label": "喜马拉雅广告缓存"
+        },
+        {
+          "relativePath": "Documents/XMLYAdCache",
+          "label": "喜马拉雅广告缓存"
+        }
+      ]
+    },
+    "com.hupu.games": {
+      "name": "虎扑",
+      "paths": [
+        {
+          "relativePath": "Library/Caches/HupuAdCache",
+          "label": "虎扑开屏广告"
+        }
+      ]
+    },
+    "com.jingdong.app.mall": {
+      "name": "京东",
+      "paths": [
+        {
+          "relativePath": "Library/Caches/startADImage",
+          "label": "京东开屏广告图片 (startADImage)"
+        },
+        {
+          "relativePath": "Library/Caches/JADYun",
+          "label": "京东直投广告 SDK"
+        },
+        {
+          "relativePath": "Library/Caches/JDAdSDK",
+          "label": "京东广告 SDK"
+        }
+      ]
+    },
+    "com.meituan.imeituan": {
+      "name": "美团",
+      "paths": [
+        {
+          "relativePath": "Library/Caches/MTSplashAd",
+          "label": "美团开屏广告"
+        },
+        {
+          "relativePath": "Library/Caches/SplashAd",
+          "label": "美团开屏广告缓存"
+        }
+      ]
+    },
+    "com.netease.cloudmusic": {
+      "name": "网易云音乐",
+      "paths": [
+        {
+          "relativePath": "Library/Caches/NEAdCache",
+          "label": "网易云开屏广告缓存"
+        },
+        {
+          "relativePath": "Library/Caches/AdCache",
+          "label": "网易云广告缓存"
+        },
+        {
+          "relativePath": "Documents/AdCache",
+          "label": "网易云广告缓存"
+        }
+      ]
+    },
+    "com.sina.weibo": {
+      "name": "微博",
+      "paths": [
+        {
+          "relativePath": "Documents/wb_ad_cache",
+          "label": "微博开屏广告缓存"
+        },
+        {
+          "relativePath": "Library/Caches/wb_ad_cache",
+          "label": "微博开屏广告缓存"
+        },
+        {
+          "relativePath": "Documents/WBAdCache",
+          "label": "微博广告素材缓存"
+        },
+        {
+          "relativePath": "Library/Caches/WBAdCache",
+          "label": "微博广告素材缓存"
+        },
+        {
+          "relativePath": "Library/Caches/wbad_splash",
+          "label": "微博开屏素材"
+        }
+      ]
+    },
+    "com.sina.weibolite": {
+      "name": "微博轻享版",
+      "paths": [
+        {
+          "relativePath": "Documents/wb_ad_cache",
+          "label": "微博轻享版广告缓存"
+        },
+        {
+          "relativePath": "Library/Caches/wb_ad_cache",
+          "label": "微博轻享版广告缓存"
+        },
+        {
+          "relativePath": "Library/Caches/WBAdCache",
+          "label": "微博广告缓存"
+        }
+      ]
+    },
+    "com.smzdm.client.ios": {
+      "name": "什么值得买"
+    },
+    "com.taobao.fleamarket": {
+      "name": "闲鱼",
+      "paths": [
+        {
+          "relativePath": "Library/Caches/TanxAd",
+          "label": "闲鱼 Tanx 广告缓存"
+        },
+        {
+          "relativePath": "Library/Caches/SplashAd",
+          "label": "闲鱼开屏广告"
+        }
+      ]
+    },
+    "com.taobao.taobao4iphone": {
+      "name": "淘宝",
+      "paths": [
+        {
+          "relativePath": "Documents/TBDocuments/bootImagebiz",
+          "label": "淘宝开屏启动配置 (bootImagebiz)"
+        },
+        {
+          "relativePath": "Documents/TBDocuments/bootImageDoc",
+          "label": "淘宝开屏启动缓存 (bootImageDoc)"
+        },
+        {
+          "relativePath": "Documents/TBDocuments/bootImagesDoc",
+          "label": "淘宝开屏启动缓存 (bootImagesDoc)"
+        },
+        {
+          "relativePath": "Library/Caches/TanxAd",
+          "label": "阿里妈妈 Tanx 广告"
+        },
+        {
+          "relativePath": "Library/Caches/TanxSDK",
+          "label": "阿里妈妈 Tanx SDK"
+        },
+        {
+          "relativePath": "Documents/SplashAd",
+          "label": "淘宝开屏广告"
+        }
+      ]
+    },
+    "com.tencent.live4iphone": {
+      "name": "腾讯视频",
+      "paths": [
+        {
+          "relativePath": "Library/Caches/QAD/PreloadImageAdOrderCache",
+          "label": "腾讯视频 QAD 预加载广告"
+        },
+        {
+          "relativePath": "Library/Caches/QAD/QADWatchHistoryAdCache",
+          "label": "腾讯视频 QAD 历史广告缓存"
+        },
+        {
+          "relativePath": "Library/Caches/QAD/maxViewAdCacheFolderName",
+          "label": "腾讯视频 QAD 开屏闪屏广告"
+        },
+        {
+          "relativePath": "Library/Caches/TAD/PushAdPendantCache",
+          "label": "腾讯视频 TAD 挂件推送广告"
+        },
+        {
+          "relativePath": "Library/Caches/TADCache",
+          "label": "腾讯视频 TAD 广告缓存"
+        },
+        {
+          "relativePath": "Documents/TADCache",
+          "label": "腾讯视频 TAD 文档广告缓存"
+        }
+      ]
+    },
+    "com.tencent.QQMusic": {
+      "name": "QQ音乐",
+      "paths": [
+        {
+          "relativePath": "Library/Caches/QMAdCache",
+          "label": "QQ音乐开屏广告缓存"
+        },
+        {
+          "relativePath": "Documents/QMAdCache",
+          "label": "QQ音乐广告缓存"
+        },
+        {
+          "relativePath": "Library/Caches/TADCache",
+          "label": "腾讯广告缓存 (TAD)"
+        }
+      ]
+    },
+    "com.xingin.discover": {
+      "name": "小红书",
+      "paths": [
+        {
+          "relativePath": "Library/Caches/XYAdCache",
+          "label": "小红书广告缓存"
+        },
+        {
+          "relativePath": "Library/Caches/XHSSplashAd",
+          "label": "小红书开屏广告"
+        }
+      ]
+    },
+    "com.zhihu.ios": {
+      "name": "知乎",
+      "paths": [
+        {
+          "relativePath": "Library/Caches/ZHAdCache",
+          "label": "知乎开屏广告缓存"
+        },
+        {
+          "relativePath": "Library/Caches/ZHSplashAd",
+          "label": "知乎开屏广告"
+        },
+        {
+          "relativePath": "Documents/ZHAdCache",
+          "label": "知乎广告缓存"
+        },
+        {
+          "relativePath": "Library/Caches/LaunchAdCache",
+          "label": "知乎启动广告缓存"
+        }
+      ]
+    },
+    "ctrip.com": {
+      "name": "携程",
+      "paths": [
+        {
+          "relativePath": "Library/Caches/LoadingImages",
+          "label": "携程开屏启动图缓存 (LoadingImages)"
+        }
+      ]
+    },
+    "ctrip.wireless": {
+      "name": "携程",
+      "paths": [
+        {
+          "relativePath": "Library/Caches/LoadingImages",
+          "label": "携程开屏启动图缓存 (LoadingImages)"
+        }
+      ]
+    },
+    "tv.danmaku.bilianime": {
+      "name": "哔哩哔哩",
+      "paths": [
+        {
+          "relativePath": "Library/Caches/SplashAd",
+          "label": "B站开屏广告缓存"
+        },
+        {
+          "relativePath": "Library/Caches/BiliSplashAd",
+          "label": "B站开屏广告"
+        },
+        {
+          "relativePath": "Documents/SplashAd",
+          "label": "B站开屏广告"
+        }
+      ]
+    }
+  }
+}
