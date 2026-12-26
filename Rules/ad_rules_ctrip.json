@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 2,
+  "about": "携程旅行（ctrip.com）开屏广告规则：开屏广告图与营销素材缓存、开屏视频缓存、开屏加载图缓存。CTMarketCache 同时存放首页弹窗、横幅等运营图。只覆盖携程相关路径，不修改内置规则。",
+  "directoryGroups": [
+    {
+      "category": "携程专用规则包",
+      "names": {
+        "ctmarketcache": "携程开屏广告与营销图缓存 (CTMarketCache)",
+        "ctbaseloginvideos": "携程开屏视频缓存 (ctbaseloginvideos)",
+        "loadingimages": "携程开屏加载图缓存 (LoadingImages)"
+      }
+    }
+  ],
+  "apps": {
+    "ctrip.com": {
+      "name": "携程旅行",
+      "paths": [
+        {
+          "relativePath": "Library/Caches/CTMarketCache",
+          "label": "携程开屏广告与营销图缓存 (CTMarketCache)"
+        },
+        {
+          "relativePath": "Library/Caches/ctbaseloginvideos",
+          "label": "携程开屏视频缓存 (ctbaseloginvideos)"
+        },
+        {
+          "relativePath": "Library/Caches/LoadingImages",
+          "label": "携程开屏加载图缓存 (LoadingImages)"
+        }
+      ]
+    }
+  }
+}

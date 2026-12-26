@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "about": "飞猪（com.taobao.travel）广告缓存单文件规则：开屏广告数据、开屏视频与图片素材缓存。开屏素材分散在共享缓存中：Library/Caches/cache 同目录存放底部 Tab 的 Lottie 动画，ImageLibCache 为全局图片缓存（含首页运营图），锁定会一并清空普通缓存。只覆盖飞猪相关路径，不修改内置规则。",
+  "directoryGroups": [
+    {
+      "category": "飞猪专用规则包",
+      "names": {
+        "imagelibcache": "飞猪共享图片缓存（含开屏广告图）(ImageLibCache)"
+      }
+    }
+  ],
+  "configFiles": {
+    "names": {
+      "cachedsplashdata.json": "飞猪开屏广告配置 (CachedSplashData.json)"
+    }
+  },
+  "apps": {
+    "com.taobao.travel": {
+      "name": "飞猪",
+      "paths": [
+        {
+          "relativePath": "Documents/home_cache/CachedSplashData.json",
+          "label": "飞猪开屏广告数据缓存 (CachedSplashData.json)"
+        },
+        {
+          "relativePath": "Library/Caches/cache",
+          "label": "飞猪开屏广告视频缓存 (cache，共享下载缓存，同目录含底部 Tab Lottie 动画)"
+        },
+        {
+          "relativePath": "Library/Caches/ImageLibCache",
+          "label": "飞猪共享图片缓存（含开屏广告图与首页运营图，锁定会清空普通图片缓存）(ImageLibCache)"
+        }
+      ]
+    }
+  }
+}

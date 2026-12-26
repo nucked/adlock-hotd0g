@@ -125,7 +125,8 @@ struct AdRuleOverlay: Decodable {
                 for (name, label) in group.names {
                     try Self.validateTableEntry(name: name, label: label,
                                                 where: "\(whereError).names")
-                    if !seen.insert(name).inserted {
+                    let canonicalName = name.lowercased()
+                    if !seen.insert(canonicalName).inserted {
                         throw RulePackError.invalid("directoryGroups 里目录名重复：\(name)")
                     }
                     directoryCount += 1
@@ -138,7 +139,8 @@ struct AdRuleOverlay: Decodable {
             var seenNames = Set<String>()
             for (name, label) in configFiles.names ?? [:] {
                 try Self.validateTableEntry(name: name, label: label, where: "configFiles.names")
-                if !seenNames.insert(name).inserted {
+                let canonicalName = name.lowercased()
+                if !seenNames.insert(canonicalName).inserted {
                     throw RulePackError.invalid("configFiles.names 里文件名重复：\(name)")
                 }
                 configCount += 1
@@ -192,10 +194,10 @@ struct AdRuleOverlay: Decodable {
     }
 
     private static func validateTableEntry(name: String, label: String, where whereError: String) throws {
-        guard !name.isEmpty, name == name.lowercased(), !name.contains("/"),
+        guard !name.isEmpty, !name.contains("/"),
               name.trimmingCharacters(in: .whitespacesAndNewlines) == name else {
             throw RulePackError.invalid(
-                "\(whereError) 的 key 必须是不含 / 的全小写名称：\(name)")
+                "\(whereError) 的 key 必须是不含 / 且首尾无空格的名称：\(name)")
         }
         guard !label.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
             throw RulePackError.invalid("\(whereError)[\(name)] 的标签不能为空")
@@ -234,11 +236,19 @@ extension AdRuleData {
         var appTable = apps
 
         for overlay in overlays {
-            groups.append(contentsOf: overlay.directoryGroups ?? [])
+            // Match directory names case-insensitively, just like the on-disk
+            // lookup. Keep canonical lowercase keys so mixed-case JSON names
+            // (for example CachedSplashData.json) still match correctly.
+            groups.append(contentsOf: (overlay.directoryGroups ?? []).map { group in
+                AdRuleData.DirectoryGroup(
+                    category: group.category,
+                    names: Dictionary(group.names.map { ($0.key.lowercased(), $0.value) },
+                                      uniquingKeysWith: { _, later in later }))
+            })
 
             if let extra = overlay.configFiles {
                 for (name, label) in extra.names ?? [:] {
-                    configNames[name] = label
+                    configNames[name.lowercased()] = label
                 }
                 for ext in extra.patternExtensions ?? [] where !configExtensions.contains(ext) {
                     configExtensions.append(ext)

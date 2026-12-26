@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 2,
+  "about": "什么值得买（com.smzdm.client.ios）广告相关缓存单文件规则：开屏/首页广告、广告素材与配置、穿山甲/优量汇/ROIP 等广告 SDK 缓存与上报。注意：AdLock 默认把本 App 加入白名单（已知锁定开屏目录可能启动闪退）；导入规则不会移除白名单，需在 App 内自行移除后才会生效。",
+  "apps": {
+    "com.smzdm.client.ios": {
+      "name": "什么值得买",
+      "paths": [
+        {
+          "relativePath": "Documents/LaunchAds",
+          "label": "什么值得买开屏广告缓存 (LaunchAds)"
+        },
+        {
+          "relativePath": "Documents/LaunchAdsData.plist",
+          "label": "什么值得买开屏广告配置 (LaunchAdsData.plist)"
+        },
+        {
+          "relativePath": "Documents/Advert.plist",
+          "label": "什么值得买首页广告配置 (Advert.plist)"
+        },
+        {
+          "relativePath": "Documents/AdsTemporary",
+          "label": "什么值得买广告临时素材 (AdsTemporary)"
+        },
+        {
+          "relativePath": "Documents/All_Ad_GIF",
+          "label": "什么值得买浮层广告 GIF 缓存 (All_Ad_GIF)"
+        },
+        {
+          "relativePath": "Documents/adx_coupon_reward_video",
+          "label": "什么值得买激励视频广告缓存 (adx_coupon_reward_video)"
+        },
+        {
+          "relativePath": "Documents/AddImage",
+          "label": "什么值得买首页沉浸式广告素材 (AddImage)"
+        },
+        {
+          "relativePath": "Documents/ad_white_list",
+          "label": "什么值得买广告跳转白名单 (ad_white_list)"
+        },
+        {
+          "relativePath": "Library/tencent_gdtmob",
+          "label": "什么值得买优量汇广告 SDK 数据 (tencent_gdtmob)"
+        },
+        {
+          "relativePath": "Library/Caches/GDT",
+          "label": "什么值得买优量汇广告预加载缓存 (GDT)"
+        },
+        {
+          "relativePath": "Library/Caches/GDTMEC",
+          "label": "什么值得买优量汇广告事件缓存 (GDTMEC)"
+        },
+        {
+          "relativePath": "Library/Caches/GDTCrash",
+          "label": "什么值得买优量汇广告 SDK 崩溃诊断 (GDTCrash)"
+        },
+        {
+          "relativePath": "Library/com.bytedance.buadsdk.root",
+          "label": "什么值得买穿山甲广告 SDK 数据 (com.bytedance.buadsdk.root)"
+        },
+        {
+          "relativePath": "Library/po_csj_dt",
+          "label": "什么值得买穿山甲广告网络缓存 (po_csj_dt)"
+        },
+        {
+          "relativePath": "Library/csj_alog",
+          "label": "什么值得买穿山甲广告日志 (csj_alog)"
+        },
+        {
+          "relativePath": "Library/csj_settings.memfile",
+          "label": "什么值得买穿山甲广告 SDK 设置 (csj_settings.memfile)"
+        },
+        {
+          "relativePath": "Library/bu_common_persistence.memfile",
+          "label": "什么值得买穿山甲广告 SDK 持久化状态 (bu_common_persistence.memfile)"
+        },
+        {
+          "relativePath": "Library/com.union.network.rating.csj.memfile",
+          "label": "什么值得买穿山甲广告 SDK 网络评级缓存 (com.union.network.rating.csj.memfile)"
+        },
+        {
+          "relativePath": "Library/Caches/com.csj.plist.v4",
+          "label": "什么值得买穿山甲广告 SDK 偏好缓存 (com.csj.plist.v4)"
+        },
+        {
+          "relativePath": "Library/Caches/com.hackemist.CSJSDImageCache",
+          "label": "什么值得买穿山甲广告图片缓存 (CSJSDImageCache)"
+        },
+        {
+          "relativePath": "Library/Caches/CSJLottieResources",
+          "label": "什么值得买穿山甲广告 Lottie 资源缓存 (CSJLottieResources)"
+        },
+        {
+          "relativePath": "Library/__CSJ_PLD_RES__",
+          "label": "什么值得买穿山甲广告预加载资源 (__CSJ_PLD_RES__)"
+        },
+        {
+          "relativePath": "Library/Caches/com.bytedance.uchain.resources",
+          "label": "什么值得买穿山甲广告 UChain 资源缓存 (com.bytedance.uchain.resources)"
+        },
+        {
+          "relativePath": "Library/Caches/ROIPAdSDK",
+          "label": "什么值得买 ROIP 广告 SDK 事件、追踪与日志 (ROIPAdSDK)"
+        },
+        {
+          "relativePath": "Library/Caches/com.roipadsdk.strategy",
+          "label": "什么值得买 ROIP 广告策略缓存 (com.roipadsdk.strategy)"
+        },
+        {
+          "relativePath": "Library/Caches/com.roipadsdk.config",
+          "label": "什么值得买 ROIP 广告配置缓存 (com.roipadsdk.config)"
+        },
+        {
+          "relativePath": "Library/Caches/com.roipadsdk.install_list",
+          "label": "什么值得买 ROIP 广告安装列表缓存 (com.roipadsdk.install_list)"
+        },
+        {
+          "relativePath": "Library/Preferences/com.roipadsdk.userdefaults.plist",
+          "label": "什么值得买 ROIP 广告 SDK 偏好设置 (com.roipadsdk.userdefaults.plist)"
+        },
+        {
+          "relativePath": "Library/Caches/com.hackemist.ROIPSDImageCache",
+          "label": "什么值得买 ROIP 广告图片缓存 (ROIPSDImageCache)"
+        },
+        {
+          "relativePath": "Library/Caches/com.huanxiao.ads.imagecache",
+          "label": "什么值得买欢效广告图片缓存 (com.huanxiao.ads.imagecache)"
+        }
+      ]
+    }
+  }
+}

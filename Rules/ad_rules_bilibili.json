@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "about": "哔哩哔哩（tv.danmaku.bilianime）广告相关缓存单文件规则：TopView 广告、开屏广告资源、品牌闪屏、广告 SDK 与广告监测上报队列。只覆盖 B站相关路径，不修改内置规则。",
+  "apps": {
+    "tv.danmaku.bilianime": {
+      "name": "哔哩哔哩",
+      "paths": [
+        {
+          "relativePath": "Library/Caches/SplashAd",
+          "label": "B站开屏广告缓存 (SplashAd)"
+        },
+        {
+          "relativePath": "Library/Caches/BiliSplashAd",
+          "label": "B站开屏广告缓存 (BiliSplashAd)"
+        },
+        {
+          "relativePath": "Documents/SplashAd",
+          "label": "B站开屏广告缓存 (Documents/SplashAd)"
+        },
+        {
+          "relativePath": "Documents/Resource",
+          "label": "B站开屏广告资源缓存 (Resource)"
+        },
+        {
+          "relativePath": "Documents/BrandSplash",
+          "label": "B站品牌闪屏素材缓存 (BrandSplash)"
+        },
+        {
+          "relativePath": "Documents/com.bilibili.bbad",
+          "label": "B站 TopView 广告缓存与上报 (com.bilibili.bbad)"
+        },
+        {
+          "relativePath": "Documents/com.bilibili.bcm/report.uploads.fee.ad",
+          "label": "B站广告事件上报队列 (fee.ad)"
+        },
+        {
+          "relativePath": "Documents/com.bilibili.bcm/report.url.fee.mma",
+          "label": "B站广告监测 URL 上报队列 (fee.mma)"
+        }
+      ]
+    }
+  }
+}

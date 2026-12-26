@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 2,
+  "about": "微博（com.sina.weibo）广告缓存单文件规则：开屏/预加载广告、模板素材、实时广告 Lottie、MMA 广告监测配置与广告 SDK 状态。只覆盖微博相关规则，不修改内置规则。",
+  "directoryGroups": [
+    {
+      "category": "微博专用规则包",
+      "names": {
+        "wb_ad_cache": "微博开屏广告缓存",
+        "wbadcache": "微博广告缓存",
+        "wbad_cache": "微博开屏广告缓存 (wbad_cache)",
+        "wbad_data_cache": "微博广告数据缓存 (wbad_data_cache)",
+        "wbad_rawdata_cache": "微博广告原始数据缓存 (wbad_rawdata_cache)",
+        "kwbadrealtimelottiepath": "微博实时广告 Lottie 缓存 (kWBAdRealTimeLottiePath)"
+      }
+    }
+  ],
+  "configFiles": {
+    "names": {
+      "wb_ad_cache.plist": "微博广告配置 (Plist)",
+      "wb_splash_ad.json": "微博开屏配置 (JSON)"
+    }
+  },
+  "apps": {
+    "com.sina.weibo": {
+      "name": "微博",
+      "paths": [
+        {
+          "relativePath": "Documents/wb_ad_cache",
+          "label": "微博开屏广告缓存"
+        },
+        {
+          "relativePath": "Library/Caches/wb_ad_cache",
+          "label": "微博开屏广告缓存"
+        },
+        {
+          "relativePath": "Documents/WBAdCache",
+          "label": "微博广告素材缓存"
+        },
+        {
+          "relativePath": "Library/Caches/WBAdCache",
+          "label": "微博广告素材缓存"
+        },
+        {
+          "relativePath": "Library/Caches/wbad_splash",
+          "label": "微博开屏素材"
+        },
+        {
+          "relativePath": "Library/Caches/wbad_cache",
+          "label": "微博开屏广告缓存 (wbad_cache)"
+        },
+        {
+          "relativePath": "Library/Caches/wbad_data_cache",
+          "label": "微博广告数据缓存 (wbad_data_cache)"
+        },
+        {
+          "relativePath": "Library/Caches/wbad_rawdata_cache",
+          "label": "微博广告原始数据缓存 (wbad_rawdata_cache)"
+        },
+        {
+          "relativePath": "Library/Caches/FileCaches/kWBAdRealTimeLottiePath",
+          "label": "微博实时广告 Lottie 缓存 (kWBAdRealTimeLottiePath)"
+        },
+        {
+          "relativePath": "Documents/MMA_data",
+          "label": "微博广告可见性监测配置 (MMA_data)"
+        },
+        {
+          "relativePath": "Library/Preferences/wb_adsdk_UserDefaults_adConfig.plist",
+          "label": "微博广告 SDK 配置 (wb_adsdk_UserDefaults_adConfig)"
+        },
+        {
+          "relativePath": "Library/Preferences/WBAD_MMA_URLTaskManager.plist",
+          "label": "微博 MMA 广告监测任务状态 (WBAD_MMA_URLTaskManager)"
+        }
+      ]
+    }
+  }
+}

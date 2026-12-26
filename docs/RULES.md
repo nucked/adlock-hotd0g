@@ -57,7 +57,8 @@ See [App 内导入第三方规则包](#app-内导入第三方规则包不用重�
 - **不要带** `scan` / `protection` / `heuristics`：这三块只有内置文件能改，第三方包里出现会被拒
   （安全边界不能被导入包改掉）。
 - 至少得有一条规则（目录名 / 配置文件名 / App 路径），否则也拒绝。
-- 其它硬性校验和内置一致：`directoryGroups[].names` 的 key 与 `configFiles.names` 的文件名要小写；
+- `directoryGroups[].names` 的目录名和 `configFiles.names` 的文件名允许使用原始大小写；导入时统一转成小写匹配，标签内容不变。同一规则包中大小写不同但折叠后相同的名称仍会被判为重复；
+  内置规则文件继续使用小写 key；
   `apps` 的 bundle id 要含点；`paths[].relativePath` 必须是相对容器根的安全路径
   （无前导 `/`、无 `..`）。schemaVersion 不是 2、字段类型不对、顶层有未知字段都会拒绝。
 

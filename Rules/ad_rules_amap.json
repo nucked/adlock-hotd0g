@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 2,
+  "about": "高德地图（com.autonavi.amap）开屏广告规则：fscView 开屏广告缓存与内置开屏广告路径。只覆盖高德相关路径，不修改内置规则。",
+  "apps": {
+    "com.autonavi.amap": {
+      "name": "高德地图",
+      "paths": [
+        {
+          "relativePath": "Documents/fscView",
+          "label": "高德开屏广告缓存与素材 (fscView)"
+        },
+        {
+          "relativePath": "Library/Caches/AmapSplashAd",
+          "label": "高德开屏广告"
+        },
+        {
+          "relativePath": "Library/Caches/SplashAd",
+          "label": "高德广告缓存"
+        }
+      ]
+    }
+  }
+}

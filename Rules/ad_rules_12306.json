@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 2,
+  "about": "铁路12306（cn.12306.rails12306）原生广告缓存单文件规则：开屏广告、首页广告、配套 CRC 与首页广告图。仅适用于 12306，不修改内置规则。",
+  "apps": {
+    "cn.12306.rails12306": {
+      "name": "铁路12306",
+      "paths": [
+        {
+          "relativePath": "Documents/mmkv/SpADCache",
+          "label": "铁路12306开屏广告信息 (SpADCache)"
+        },
+        {
+          "relativePath": "Documents/mmkv/SpADCache.crc",
+          "label": "铁路12306开屏广告信息校验文件 (SpADCache.crc)"
+        },
+        {
+          "relativePath": "Documents/mmkv/SpADCacheMp4",
+          "label": "铁路12306开屏广告图片缓存 (SpADCacheMp4)"
+        },
+        {
+          "relativePath": "Documents/mmkv/SpADCacheMp4.crc",
+          "label": "铁路12306开屏广告图片缓存校验文件 (SpADCacheMp4.crc)"
+        },
+        {
+          "relativePath": "Documents/mmkv/HomePageADMateriesData",
+          "label": "铁路12306首页广告元数据 (HomePageADMateriesData)"
+        },
+        {
+          "relativePath": "Documents/mmkv/HomePageADMateriesData.crc",
+          "label": "铁路12306首页广告元数据校验文件 (HomePageADMateriesData.crc)"
+        },
+        {
+          "relativePath": "Library/Caches/com.ibireme.yykit/images/data/ec2c28407600e769153444481c5e7f94",
+          "label": "铁路12306首页广告图·酒店 (YYKit ec2c2840…)"
+        },
+        {
+          "relativePath": "Library/Caches/com.ibireme.yykit/images/data/5ecaab42fc08db5548c05b8fa4395fae",
+          "label": "铁路12306首页广告图·铁路公告 (YYKit 5ecaab42…)"
+        },
+        {
+          "relativePath": "Library/Caches/com.ibireme.yykit/images/data/7853253604a341b372ef57c8ed453ac3",
+          "label": "铁路12306首页广告图·租车 (YYKit 78532536…)"
+        },
+        {
+          "relativePath": "Documents/mmkv/homePageADCacheParam",
+          "label": "铁路12306首页广告位配置 (homePageADCacheParam)"
+        },
+        {
+          "relativePath": "Documents/mmkv/homePageADCacheParam.crc",
+          "label": "铁路12306首页广告位配置校验文件 (homePageADCacheParam.crc)"
+        }
+      ]
+    }
+  }
+}

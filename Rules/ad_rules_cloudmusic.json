@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "about": "网易云音乐（com.netease.cloudmusic）广告缓存单文件规则（含 2026-12-25 21:15 快照补充）：广告资源与开屏视频缓存、广告曝光配置、3 条内置广告缓存路径、共享图片缓存，以及新出现的 ClearNever/Ad 广告视频缓存。只覆盖网易云音乐，不修改内置规则。",
+  "apps": {
+    "com.netease.cloudmusic": {
+      "name": "网易云音乐",
+      "paths": [
+        {
+          "relativePath": "Documents/UserData/adResource",
+          "label": "网易云音乐广告资源与开屏视频缓存 (adResource)"
+        },
+        {
+          "relativePath": "Documents/UserData/adConfigure",
+          "label": "网易云音乐广告曝光配置 (adConfigure)"
+        },
+        {
+          "relativePath": "Library/Caches/NEWebImageCacheDB",
+          "label": "网易云音乐共享图片缓存索引（含广告创意，锁定会清空普通图片缓存）(NEWebImageCacheDB)"
+        },
+        {
+          "relativePath": "Documents/UserData/ImageCache",
+          "label": "网易云音乐共享图片缓存（含广告创意素材，锁定会清空普通图片缓存）(ImageCache)"
+        },
+        {
+          "relativePath": "Documents/Caches/ClearNever/Ad",
+          "label": "网易云音乐广告视频缓存 (ClearNever/Ad/videoCache)"
+        },
+        {
+          "relativePath": "Library/Caches/NEAdCache",
+          "label": "网易云开屏广告缓存"
+        },
+        {
+          "relativePath": "Library/Caches/AdCache",
+          "label": "网易云广告缓存"
+        },
+        {
+          "relativePath": "Documents/AdCache",
+          "label": "网易云广告缓存"
+        }
+      ]
+    }
+  }
+}
